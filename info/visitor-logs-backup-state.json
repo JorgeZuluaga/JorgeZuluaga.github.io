@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T19:12:37.753349+00:00",
+  "generatedAt": "2026-12-06T19:10:55.552201+00:00",
   "workerBase": "https://visitor-log-worker.jorgezuluaga.workers.dev",
   "nextCursor": "",
   "reachedEnd": true,
   "pagesFetched": 1,
-  "fetchedLogsThisRun": 13,
-  "appendedLogsThisRun": 12,
-  "knownLogsBeforeRun": 8816,
-  "knownLogsAfterRun": 8828
+  "fetchedLogsThisRun": 5,
+  "appendedLogsThisRun": 4,
+  "knownLogsBeforeRun": 8828,
+  "knownLogsAfterRun": 8832
 }
