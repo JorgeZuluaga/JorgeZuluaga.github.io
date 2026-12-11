@@ -98,6 +98,13 @@
     el.className = isErr ? "bl-err" : "bl-muted";
   }
 
+  function setBookbuddyUi(hasCsv) {
+    const uploadWrap = $("bb-upload-wrap");
+    const processWrap = $("bb-process-wrap");
+    if (uploadWrap) uploadWrap.hidden = Boolean(hasCsv);
+    if (processWrap) processWrap.hidden = !hasCsv;
+  }
+
   async function refreshBookbuddyStatus() {
     try {
       const res = await fetch(API + "/bookbuddy/status", {
@@ -109,11 +116,14 @@
       }
       const json = await res.json();
       if (!res.ok || json.ok === false) {
+        setBookbuddyUi(false);
         throw new Error(bookbuddyErrorMessage(json.error, res.status));
       }
       const meta = json.meta || {};
+      const hasCsv = Boolean(meta.csv);
+      setBookbuddyUi(hasCsv);
       const lines = [];
-      if (meta.csv) {
+      if (hasCsv) {
         lines.push(`CSV: ${meta.csv.originalName || "bookbuddy.csv"} (${formatBytes(meta.csv.size)}) · ${meta.csv.uploadedAt || ""}`);
       } else {
         lines.push("CSV: aún no subido");
@@ -1240,6 +1250,12 @@
     $("reset-token").onclick = () => { localStorage.removeItem("bl_token"); location.reload(); };
     $("bb-upload")?.addEventListener("click", () => uploadBookbuddyFiles());
     $("bb-process")?.addEventListener("click", () => processBookbuddyCatalog());
+    $("bb-replace")?.addEventListener("click", () => {
+      setBookbuddyUi(false);
+      bbStatus("Elige un nuevo CSV para reemplazar el anterior.");
+      $("bb-csv")?.focus();
+    });
+    setBookbuddyUi(false);
     $("l-list").addEventListener("click", onOpen);
     $("l-list").addEventListener("keydown", onOpen);
     $("results").addEventListener("pick", (e) => {

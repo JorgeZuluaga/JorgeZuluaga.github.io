@@ -173,11 +173,18 @@
         <section id="tab-bookbuddy" hidden>
           <p class="bl-muted">Sube el CSV de BookBuddy (el nombre puede ser cualquiera; se guarda como <code>bookbuddy.csv</code>). El HTML con portadas no se sube por web (archivo muy grande, sin R2): usa <code>make library-bookbuddy-covers</code> en local.</p>
           <div class="bl-card">
-            <label for="bb-csv"><strong>CSV de BookBuddy</strong></label>
-            <input id="bb-csv" type="file" accept=".csv,text/csv" />
-            <div class="bl-row">
-              <button class="bl-btn bl-primary" id="bb-upload" type="button">Subir CSV</button>
-              <button class="bl-btn" id="bb-process" type="button">Actualizar catálogo</button>
+            <div id="bb-upload-wrap">
+              <label for="bb-csv"><strong>CSV de BookBuddy</strong></label>
+              <input id="bb-csv" type="file" accept=".csv,text/csv" />
+              <div class="bl-row">
+                <button class="bl-btn bl-primary" id="bb-upload" type="button">Subir CSV</button>
+              </div>
+            </div>
+            <div id="bb-process-wrap" hidden>
+              <div class="bl-row">
+                <button class="bl-btn bl-primary" id="bb-process" type="button">Actualizar catálogo</button>
+                <button class="bl-btn" id="bb-replace" type="button">Subir otro CSV</button>
+              </div>
             </div>
             <p id="bb-status" class="bl-muted" aria-live="polite"></p>
           </div>
@@ -189,7 +196,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
-  <script src="./assets/booklocation-page.js?v=202612102025" defer></script>
+  <script src="./assets/booklocation-page.js?v=202612102030" defer></script>
 </body>
 
 </html>
