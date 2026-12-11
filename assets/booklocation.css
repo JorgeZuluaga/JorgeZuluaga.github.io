@@ -1,8 +1,23 @@
 /* Estilos de ubicaciones.html; reutilizan las variables de style.css (claro/oscuro). */
 .bl { max-width: 40rem; }
 .bl [hidden] { display: none !important; }
-.bl-tabs { display: flex; gap: 0.5rem; margin: 1rem 0; }
-.bl-tabs .bl-btn { flex: 1; }
+.bl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.bl-tabs .bl-btn {
+  flex: 1 1 calc(50% - 0.25rem);
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 520px) {
+  .bl-tabs .bl-btn { flex: 1 1 0; }
+}
 .bl-row { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
 .bl-row > input, .bl-row > select { flex: 1; min-width: 0; }
 .bl input, .bl select {
