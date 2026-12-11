@@ -1,0 +1,60 @@
+# Importa BookBuddy CSV subido desde ubicaciones.html (Worker KV)
+# y actualiza info/library-details.json.
+
+name: BookBuddy import
+
+on:
+  repository_dispatch:
+    types: [bookbuddy-import]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bookbuddy-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq make curl
+          pip install -r requirements.txt
+
+      - name: Download BookBuddy from Worker and update catalog
+        env:
+          BOOKLOC_TOKEN: ${{ secrets.BOOKLOC_TOKEN }}
+          BOOKLOC_API: ${{ secrets.BOOKLOC_API }}
+        run: |
+          if [[ -z "${BOOKLOC_TOKEN:-}" ]]; then
+            echo "Falta el secret BOOKLOC_TOKEN" >&2
+            exit 1
+          fi
+          export BOOKLOC_API="${BOOKLOC_API:-https://booklocation-worker.booklocation-jorgezuluaga.workers.dev}"
+          bash bin/run_bookbuddy_from_worker.sh
+
+      - name: Commit and push catalog updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add info/library-details.json update/bookbuddy.csv || true
+          if git diff --cached --quiet; then
+            echo "Sin cambios para commit."
+            exit 0
+          fi
+          git commit -m "chore: import BookBuddy CSV desde ubicaciones"
+          git push

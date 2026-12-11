@@ -220,6 +220,28 @@ Desplegado en la cuenta Cloudflare de `soydoctorz@gmail.com` (workers.dev: `drz-
 
 ## D. Actualizar lista desde BookBuddy
 
+### D.1 Desde la web (`ubicaciones.html`)
+
+En la pestaña **BookBuddy** subes solo el **CSV** (cualquier nombre). Se guarda en **KV** del Worker como `bookbuddy.csv` (sin R2). El HTML de portadas (~decenas de MB) sigue siendo **local**: `make library-bookbuddy-covers`.
+
+1. Una sola vez:
+   ```bash
+   make booklocation-deploy
+   # Opcional, para «Actualizar catálogo» desde la web:
+   npx wrangler secret put GITHUB_DISPATCH_TOKEN --config wrangler-booklocation.toml
+   ```
+   En GitHub → Secrets: `BOOKLOC_TOKEN` (el mismo del Worker).
+2. En `ubicaciones.html` → BookBuddy: sube el CSV y pulsa **Actualizar catálogo**.
+3. El workflow **BookBuddy import** actualiza `info/library-details.json` y hace commit.
+
+Alternativa local tras subir el CSV:
+
+```bash
+make bookbuddy-from-worker
+```
+
+### D.2 Manual (copiar archivos al repo)
+
 1. Exporta desde BookBuddy y coloca (o actualiza) **`update/bookbuddy.csv`**.
 2. Opcional: export HTML con imágenes embebidas como **`update/bookbuddy.htm`**.
 

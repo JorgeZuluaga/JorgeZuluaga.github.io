@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker: ubicaciones de libros (booklocation.json).
+ * Cloudflare Worker: ubicaciones de libros (booklocation.json) + subida BookBuddy.
  *
  * Guarda un único documento JSON en KV (clave "booklocation.json"):
  * {
@@ -10,15 +10,25 @@
  * No toca info/library.json. Todos los endpoints requieren el token
  * (Authorization: Bearer <BOOKLOC_TOKEN>).
  *
- * Endpoints:
+ * Endpoints ubicaciones:
  *   GET  /booklocation.json
  *   POST /assign          { isbn, location, title?, author? }
  *   POST /unassign        { isbn }
- *   POST /location        { code, name, key? }   (key: clave corta alfanumérica, única)
+ *   POST /location        { code, name, key? }
  *   POST /location-delete { code }
+ *
+ * Endpoints BookBuddy (CSV en KV; sin R2 — el HTML de BookBuddy es demasiado grande):
+ *   GET  /bookbuddy/status
+ *   GET  /bookbuddy/file/csv
+ *   POST /bookbuddy/upload   multipart: kind=csv, file=<archivo>
+ *   POST /bookbuddy/process  dispara GitHub Actions (secreto GITHUB_DISPATCH_TOKEN)
  */
 
 const KEY = "booklocation.json";
+const BOOKBUDDY_META_KEY = "bookbuddy-meta.json";
+const BOOKBUDDY_CSV_KEY = "bookbuddy.csv";
+/** Límite práctico de KV (~25 MiB teórico; dejamos margen). */
+const BOOKBUDDY_CSV_MAX_BYTES = 20 * 1024 * 1024;
 
 function cors(request, env) {
   const allowed = String(env.ALLOWED_ORIGINS || "*")
@@ -81,6 +91,22 @@ async function save(env, data) {
   return data;
 }
 
+async function loadBookbuddyMeta(env) {
+  const raw = await env.BOOK_LOCATIONS.get(BOOKBUDDY_META_KEY);
+  if (!raw) return { csv: null, lastProcess: null };
+  try {
+    const meta = JSON.parse(raw);
+    return { csv: meta.csv || null, lastProcess: meta.lastProcess || null };
+  } catch {
+    return { csv: null, lastProcess: null };
+  }
+}
+
+async function saveBookbuddyMeta(env, meta) {
+  await env.BOOK_LOCATIONS.put(BOOKBUDDY_META_KEY, JSON.stringify(meta, null, 2));
+  return meta;
+}
+
 const isIsbn = (s) => /^\d{9}[\dX]$|^\d{13}$/.test(s);
 const isKey = (s) => /^[A-Za-z0-9]{1,12}$/.test(s);
 const isLocCode = (s) => /^LOC-[A-Za-z0-9_-]{1,60}$/.test(s);
@@ -91,6 +117,118 @@ const isLoanLocation = (data, code) => {
     .toLowerCase();
   return code === "LOC-prestamos" || name.includes("me los prestaron");
 };
+
+async function handleBookbuddyUpload(request, env) {
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return json(request, env, { ok: false, error: "invalid_form" }, 400);
+  }
+
+  const kind = String(form.get("kind") || "csv").trim().toLowerCase();
+  const file = form.get("file");
+  if (kind === "html") {
+    return json(
+      request,
+      env,
+      {
+        ok: false,
+        error: "html_not_supported",
+        detail: "El HTML de BookBuddy no se sube por web (sin R2). Usa make library-bookbuddy-covers en local.",
+      },
+      400,
+    );
+  }
+  if (kind !== "csv" || !file || typeof file === "string") {
+    return json(request, env, { ok: false, error: "invalid_params" }, 400);
+  }
+
+  const size = Number(file.size || 0);
+  if (size > BOOKBUDDY_CSV_MAX_BYTES) {
+    return json(request, env, { ok: false, error: "file_too_large" }, 413);
+  }
+
+  const originalName = String(file.name || "").slice(0, 200);
+  const text = await file.text();
+  await env.BOOK_LOCATIONS.put(BOOKBUDDY_CSV_KEY, text);
+
+  const meta = await loadBookbuddyMeta(env);
+  meta.csv = {
+    key: BOOKBUDDY_CSV_KEY,
+    originalName,
+    size: size || text.length,
+    contentType: "text/csv; charset=utf-8",
+    uploadedAt: new Date().toISOString(),
+  };
+  await saveBookbuddyMeta(env, meta);
+
+  return json(request, env, { ok: true, kind: "csv", meta: meta.csv });
+}
+
+async function handleBookbuddyCsvGet(request, env) {
+  const text = await env.BOOK_LOCATIONS.get(BOOKBUDDY_CSV_KEY);
+  if (text == null) {
+    return json(request, env, { ok: false, error: "not_found" }, 404);
+  }
+  return new Response(text, {
+    status: 200,
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "cache-control": "no-store",
+      "content-disposition": `attachment; filename="${BOOKBUDDY_CSV_KEY}"`,
+      ...cors(request, env),
+    },
+  });
+}
+
+async function handleBookbuddyProcess(request, env) {
+  const token = String(env.GITHUB_DISPATCH_TOKEN || "").trim();
+  const repo = String(env.GITHUB_REPO || "JorgeZuluaga/JorgeZuluaga.github.io").trim();
+  if (!token) {
+    return json(request, env, { ok: false, error: "github_dispatch_not_configured" }, 503);
+  }
+
+  const meta = await loadBookbuddyMeta(env);
+  if (!meta.csv) {
+    return json(request, env, { ok: false, error: "missing_csv" }, 400);
+  }
+
+  const res = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${token}`,
+      accept: "application/vnd.github+json",
+      "content-type": "application/json",
+      "user-agent": "booklocation-worker",
+      "x-github-api-version": "2022-11-28",
+    },
+    body: JSON.stringify({
+      event_type: "bookbuddy-import",
+      client_payload: {
+        hasCsv: true,
+        csvOriginalName: meta.csv?.originalName || "",
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    return json(
+      request,
+      env,
+      { ok: false, error: "github_dispatch_failed", status: res.status, detail: text.slice(0, 300) },
+      502,
+    );
+  }
+
+  meta.lastProcess = {
+    at: new Date().toISOString(),
+    hasCsv: true,
+  };
+  await saveBookbuddyMeta(env, meta);
+  return json(request, env, { ok: true, meta });
+}
 
 export default {
   async fetch(request, env) {
@@ -105,6 +243,18 @@ export default {
 
     if (request.method === "GET" && pathname === "/booklocation.json") {
       return json(request, env, await load(env));
+    }
+    if (request.method === "GET" && pathname === "/bookbuddy/status") {
+      return json(request, env, { ok: true, meta: await loadBookbuddyMeta(env), storage: "kv" });
+    }
+    if (request.method === "GET" && pathname === "/bookbuddy/file/csv") {
+      return handleBookbuddyCsvGet(request, env);
+    }
+    if (request.method === "POST" && pathname === "/bookbuddy/upload") {
+      return handleBookbuddyUpload(request, env);
+    }
+    if (request.method === "POST" && pathname === "/bookbuddy/process") {
+      return handleBookbuddyProcess(request, env);
     }
     if (request.method !== "POST") {
       return json(request, env, { ok: false, error: "not_found" }, 404);
@@ -137,7 +287,6 @@ export default {
         }
         if (secondaryLocation) entry.secondaryLocation = secondaryLocation;
       }
-      // Título/autor opcionales: sirven para conciliar luego libros cuyo ISBN no está en el catálogo.
       const title = String(body.title ?? prev.title ?? "").trim().slice(0, 200);
       const author = String(body.author ?? prev.author ?? "").trim().slice(0, 200);
       if (title) entry.title = title;

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-16T00:50:34.507Z",
+  "updatedAt": "2026-12-09T21:46:22.007Z",
   "locations": {
     "LOC-a-donacion": {
       "name": "A/Donación",
@@ -299,6 +299,14 @@
     }
   },
   "books": {
+    "9788433949202": {
+      "location": "LOC-a-donacion",
+      "updatedAt": "2026-12-07T03:19:13.989Z"
+    },
+    "9786287567245": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T02:07:47.473Z"
+    },
     "9786287582385": {
       "location": "LOC-leyendo-o-resenando",
       "updatedAt": "2026-10-31T15:16:14.272Z",
@@ -310,6 +318,18 @@
       "updatedAt": "2026-10-31T15:14:53.495Z",
       "title": "La hipótesis de la felicidad",
       "author": "Jonathan Haidt"
+    },
+    "9786287658899": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-09T21:25:26.511Z",
+      "title": "Heroidas",
+      "author": "Ovidio"
+    },
+    "9786287811393": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-09T21:25:54.169Z",
+      "title": "La herida en la piel de la diosa",
+      "author": "William Ospina"
     },
     "9786287917149": {
       "location": "LOC-leyendo-o-resenando",
@@ -325,15 +345,45 @@
       "location": "LOC-leyendo-o-resenando",
       "updatedAt": "2026-10-31T15:15:34.796Z"
     },
+    "9788433922144": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T01:58:50.254Z",
+      "title": "Ciencia Ficción Capitalista: Cómo los multimillonarios nos salvarán del fin del mundo",
+      "author": "Michel Nieva"
+    },
+    "9788433946867": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T02:01:34.084Z"
+    },
     "9788439745532": {
       "location": "LOC-leyendo-o-resenando",
       "updatedAt": "2026-10-31T17:17:06.419Z",
       "title": "Fieras interiores",
       "author": "Andrés Cota Hiriart"
     },
+    "9788472236004": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T02:06:10.748Z"
+    },
+    "9788483106617": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T02:05:28.486Z"
+    },
     "9788491993322": {
       "location": "LOC-leyendo-o-resenando",
       "updatedAt": "2026-10-31T17:16:06.098Z"
+    },
+    "9789585446038": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T02:03:25.034Z",
+      "title": "Buda",
+      "author": "Karen Armstrong"
+    },
+    "9789873621369": {
+      "location": "LOC-leyendo-o-resenando",
+      "updatedAt": "2026-12-05T02:01:08.488Z",
+      "title": "Capitalismo explicado a mi nieta",
+      "author": "Jean Ziegler"
     },
     "9780066620732": {
       "location": "LOC-prestamos",
@@ -503,6 +553,10 @@
     "9788449343667": {
       "location": "LOC-comedor-modulo-central-nivel-2",
       "updatedAt": "2026-11-01T17:12:13.836Z"
+    },
+    "9788466679602": {
+      "location": "LOC-comedor-modulo-central-nivel-2",
+      "updatedAt": "2026-11-18T03:21:39.642Z"
     },
     "9788491996491": {
       "location": "LOC-comedor-modulo-central-nivel-2",
@@ -674,10 +728,6 @@
       "location": "LOC-comedor-modulo-central-nivel-5",
       "updatedAt": "2026-11-01T16:53:41.512Z"
     },
-    "9788433946867": {
-      "location": "LOC-comedor-modulo-central-nivel-5",
-      "updatedAt": "2026-11-01T16:52:43.322Z"
-    },
     "9788433977885": {
       "location": "LOC-comedor-modulo-central-nivel-5",
       "updatedAt": "2026-11-01T16:54:57.280Z"
@@ -751,6 +801,10 @@
       "updatedAt": "2026-11-01T16:38:01.281Z",
       "title": "Historia de Jerusalén : una ciudad y tres religiones",
       "author": "Karen Armstrong"
+    },
+    "9780307719225": {
+      "location": "LOC-comedor-modulo-derecha-nivel-1",
+      "updatedAt": "2026-12-09T21:31:03.361Z"
     },
     "9788425432026": {
       "location": "LOC-comedor-modulo-derecha-nivel-1",
@@ -966,10 +1020,6 @@
       "location": "LOC-comedor-modulo-derecha-nivel-3",
       "updatedAt": "2026-11-01T17:38:37.382Z"
     },
-    "9780307719225": {
-      "location": "LOC-comedor-modulo-derecha-nivel-4",
-      "updatedAt": "2026-11-01T17:45:38.371Z"
-    },
     "9786071655714": {
       "location": "LOC-comedor-modulo-derecha-nivel-4",
       "updatedAt": "2026-11-01T17:45:13.230Z",
@@ -1009,6 +1059,12 @@
       "updatedAt": "2026-11-01T17:46:14.725Z",
       "title": "Factfulness",
       "author": "Hans Rosling, Ola Rosling, Anna Rosling Rönnlund"
+    },
+    "9789584463203": {
+      "location": "LOC-comedor-modulo-derecha-nivel-4",
+      "updatedAt": "2026-12-09T21:32:26.351Z",
+      "title": "La fascinante historia de las palabras",
+      "author": "Soca, Ricardo"
     },
     "9789585165328": {
       "location": "LOC-comedor-modulo-derecha-nivel-4",
@@ -1069,6 +1125,12 @@
       "updatedAt": "2026-11-01T17:51:05.664Z",
       "title": "Ordenar el mundo: Cómo 4.000 años de leyes dieron forma a la civilización",
       "author": "Fernanda Pirie"
+    },
+    "9786287571662": {
+      "location": "LOC-comedor-modulo-derecha-nivel-5",
+      "updatedAt": "2026-12-09T21:29:28.818Z",
+      "title": "¿Qué pasó con la democracia liberal?",
+      "author": "Daron Acemoglu"
     },
     "9786287669765": {
       "location": "LOC-comedor-modulo-derecha-nivel-5",
@@ -1139,12 +1201,6 @@
       "updatedAt": "2026-11-01T17:50:08.869Z",
       "title": "Capitalismo progresista",
       "author": "Joseph E. Stiglitz"
-    },
-    "9789873621369": {
-      "location": "LOC-comedor-modulo-derecha-nivel-5",
-      "updatedAt": "2026-11-01T17:49:22.617Z",
-      "title": "Capitalismo explicado a mi nieta",
-      "author": "Jean Ziegler"
     },
     "9789874159571": {
       "location": "LOC-comedor-modulo-derecha-nivel-5",
@@ -1323,10 +1379,6 @@
       "title": "EL ARTE Y LA CIENCIA DE NO HACER NADA",
       "author": "Andrew Smart"
     },
-    "9789585010000": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-2",
-      "updatedAt": "2026-10-31T17:37:46.988Z"
-    },
     "9789585011465": {
       "location": "LOC-comedor-modulo-izquierda-nivel-2",
       "updatedAt": "2026-10-31T17:24:13.946Z"
@@ -1349,16 +1401,6 @@
       "title": "Fundamentos de filosofía",
       "author": "Bertrand Russell"
     },
-    "9789587147896": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-2",
-      "updatedAt": "2026-10-31T17:37:34.424Z"
-    },
-    "9789587149425": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-2",
-      "updatedAt": "2026-10-31T17:37:23.297Z",
-      "title": "Filosofía de la educación",
-      "author": "Carlos Rojas Osorio"
-    },
     "9789681606312": {
       "location": "LOC-comedor-modulo-izquierda-nivel-2",
       "updatedAt": "2026-10-31T17:26:16.067Z"
@@ -1368,14 +1410,90 @@
       "updatedAt": "2026-10-31T17:26:03.594Z"
     },
     "9780521827041": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-4",
-      "updatedAt": "2026-10-31T17:20:09.432Z",
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:42:26.835Z",
       "title": "Life's solution: inevitable humans in a lonely universe",
       "author": "S. Conway Morris"
     },
     "9780593129746": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-4",
-      "updatedAt": "2026-10-31T17:20:19.931Z"
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:42:41.907Z"
+    },
+    "9786075507453": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:39:47.827Z",
+      "title": "El aroma de los libros",
+      "author": "Desy Icardi"
+    },
+    "9786280181615": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:40:55.901Z",
+      "title": "2048 año de la singularidad",
+      "author": "Felipe Jaramillo Vélez"
+    },
+    "9786280258133": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:40:14.538Z",
+      "title": "El jardín de las delicias",
+      "author": "Guillermo Cardona"
+    },
+    "9786287640245": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:42:50.035Z"
+    },
+    "9786287655485": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:39:26.968Z",
+      "title": "El mundo deslumbrante",
+      "author": "Siri Hustvedt"
+    },
+    "9786287811294": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:41:30.461Z",
+      "title": "El director",
+      "author": "Daniel Kehlmann"
+    },
+    "9786287900110": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:38:18.992Z",
+      "title": "Bien Común",
+      "author": "Mariana Mazzucato"
+    },
+    "9788418093210": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:41:10.290Z",
+      "title": "Héctor",
+      "author": "Alfonso Catapa González, Homero, Luis Segalá y Estalella"
+    },
+    "9789500206822": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:41:49.964Z"
+    },
+    "9789585010000": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:42:59.768Z"
+    },
+    "9789585165519": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:37:00.671Z",
+      "title": "El gran engaño",
+      "author": "Mariana Mazzucato"
+    },
+    "9789587147797": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:40:24.472Z"
+    },
+    "9789587147896": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:43:12.130Z"
+    },
+    "9789587149425": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:43:19.008Z"
+    },
+    "9789588894461": {
+      "location": "LOC-comedor-modulo-izquierda-nivel-3",
+      "updatedAt": "2026-12-09T21:41:41.954Z"
     },
     "9786075692920": {
       "location": "LOC-comedor-modulo-izquierda-nivel-4",
@@ -1394,10 +1512,6 @@
       "updatedAt": "2026-10-31T17:11:35.879Z",
       "title": "rEDUvolution",
       "author": "María Acaso"
-    },
-    "9786287640245": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-4",
-      "updatedAt": "2026-10-31T17:20:54.812Z"
     },
     "9786287874381": {
       "location": "LOC-comedor-modulo-izquierda-nivel-4",
@@ -1431,10 +1545,6 @@
       "location": "LOC-comedor-modulo-izquierda-nivel-4",
       "updatedAt": "2026-11-07T17:23:04.279Z"
     },
-    "9789500206822": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-4",
-      "updatedAt": "2026-10-31T17:18:11.282Z"
-    },
     "9789585132610": {
       "location": "LOC-comedor-modulo-izquierda-nivel-4",
       "updatedAt": "2026-10-31T17:11:56.964Z",
@@ -1448,10 +1558,6 @@
     "9789587145953": {
       "location": "LOC-comedor-modulo-izquierda-nivel-4",
       "updatedAt": "2026-10-31T17:14:00.994Z"
-    },
-    "9789588894461": {
-      "location": "LOC-comedor-modulo-izquierda-nivel-4",
-      "updatedAt": "2026-10-31T17:17:46.657Z"
     },
     "9780802779656": {
       "location": "LOC-comedor-modulo-izquierda-nivel-5",
@@ -1816,10 +1922,6 @@
     "9788469847381": {
       "location": "LOC-estudio-central-cajas-nivel-2",
       "updatedAt": "2026-11-15T17:44:04.496Z"
-    },
-    "9788472236004": {
-      "location": "LOC-estudio-central-cajas-nivel-2",
-      "updatedAt": "2026-11-15T17:39:00.370Z"
     },
     "9788483108512": {
       "location": "LOC-estudio-central-cajas-nivel-2",
@@ -2305,6 +2407,12 @@
       "title": "La edad de la penumbra: Cómo el cristianismo destruyó el mundo clásico",
       "author": "Catherine Nixey"
     },
+    "9789681607265": {
+      "location": "LOC-estudio-central-cajas-nivel-4",
+      "updatedAt": "2026-12-09T21:46:22.007Z",
+      "title": "LA Edad Media",
+      "author": "Jose L. Romero"
+    },
     "9789681615079": {
       "location": "LOC-estudio-central-cajas-nivel-4",
       "updatedAt": "2026-11-15T17:08:05.800Z"
@@ -2402,6 +2510,11 @@
       "updatedAt": "2026-11-08T16:10:34.385Z",
       "title": "A PROPÓSITO DE NADA",
       "author": "Woody Allen"
+    },
+    "9789587206272": {
+      "location": "LOC-estudio-deslizante-central-sur-nivel-2",
+      "updatedAt": "2026-12-05T01:56:56.954Z",
+      "title": "Muy caribe está"
     },
     "7706894092369": {
       "location": "LOC-estudio-escritorio-modulo-lampara",
@@ -3284,10 +3397,6 @@
       "title": "El Tao de la Física",
       "author": "Fritjof Capra"
     },
-    "9788483106617": {
-      "location": "LOC-estudio-lateral-nivel-1",
-      "updatedAt": "2026-11-07T16:48:13.989Z"
-    },
     "9788490664551": {
       "location": "LOC-estudio-lateral-nivel-1",
       "updatedAt": "2026-11-07T16:44:13.252Z"
@@ -4058,6 +4167,18 @@
       "location": "LOC-sala-tv-bajo-tv-nivel-inferior",
       "updatedAt": "2026-11-01T14:54:38.756Z"
     },
+    "9786287878082": {
+      "location": "LOC-sala-tv-bajo-tv-nivel-inferior",
+      "updatedAt": "2026-12-09T21:24:34.312Z",
+      "title": "El profeta",
+      "author": "José María Zavala"
+    },
+    "9786287878501": {
+      "location": "LOC-sala-tv-bajo-tv-nivel-inferior",
+      "updatedAt": "2026-12-09T21:24:52.568Z",
+      "title": "La madre",
+      "author": "José María Zavala"
+    },
     "9788413611334": {
       "location": "LOC-sala-tv-bajo-tv-nivel-inferior",
       "updatedAt": "2026-11-01T14:51:22.029Z"
@@ -4463,12 +4584,6 @@
       "title": "Chiribiquete",
       "author": "Castaño-Uribe Carlos"
     },
-    "9789585446038": {
-      "location": "LOC-sala-tv-lateral-nivel-superior",
-      "updatedAt": "2026-11-01T15:18:01.348Z",
-      "title": "Buda",
-      "author": "Karen Armstrong"
-    },
     "9789585446052": {
       "location": "LOC-sala-tv-lateral-nivel-superior",
       "updatedAt": "2026-11-01T15:08:43.140Z"
@@ -4534,6 +4649,12 @@
     "9786074217735": {
       "location": "LOC-sala-tv-lateral-nivel-1",
       "updatedAt": "2026-11-01T14:45:24.648Z"
+    },
+    "9786287913219": {
+      "location": "LOC-sala-tv-lateral-nivel-1",
+      "updatedAt": "2026-12-09T21:45:35.468Z",
+      "title": "¿Hay consciencia en tu cerebro?",
+      "author": "Enric F. Gel"
     },
     "9788408002970": {
       "location": "LOC-sala-tv-lateral-nivel-1",

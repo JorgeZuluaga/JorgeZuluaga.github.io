@@ -13,7 +13,7 @@
 	reviews-first reviews-all reviews-force reviews-remirror-placeholders reviews-remirror-text reviews-refresh reviews-fix reviews-enrich reviews-enrich-dry \
 	library-review-counts \
 	library-details-import library-details-match library-details-sync \
-	library-bookbuddy-update library-bookbuddy-covers bookbuddy-missing library-stub-dcc-details library-cross-ref-report \
+	library-bookbuddy-update library-bookbuddy-covers bookbuddy-from-worker bookbuddy-missing library-stub-dcc-details library-cross-ref-report \
 	library-ddc-update library-ddc-generate-pending library-ddc-apply-gemini \
 	sync-dcc-library-details \
 	update-all-books \
@@ -68,6 +68,7 @@ help:
 	@echo "  make lista-suscritos              - Listar correos suscritos (solo emails)"
 	@echo "  make library-bookbuddy-update     - Import CSV + stub dcc_classes + match bookIds"
 	@echo "  make library-bookbuddy-covers     - Portadas desde update/bookbuddy.htm"
+	@echo "  make bookbuddy-from-worker        - Baja CSV/HTML del Worker y actualiza library-details"
 	@echo "  make bookbuddy-missing             - Lista Goodreads sin BookBuddy → $(BOOKBUDDY_MISSING_MD) + PDF"
 	@echo "  make library-drzrating-gemini-export - Exporta pendientes+contexto DrZ para Gemini"
 	@echo "  make library-drzrating-gemini-apply  - Aplica DrZRating desde JSON de Gemini"
@@ -460,6 +461,10 @@ library-bookbuddy-covers:
 	@echo ""
 	@echo ">>> Portadas en antilibrary/covers/: haz commit+push para que el worker OG las sirva."
 	@bash bin/book_og_ensure.sh || true
+
+# Descarga CSV/HTML subidos desde ubicaciones.html (Worker R2) y corre el import.
+bookbuddy-from-worker:
+	@bash bin/run_bookbuddy_from_worker.sh
 
 # Libros en library.json cuyo bookId no está en library-details (para añadir en BookBuddy a mano).
 bookbuddy-missing:

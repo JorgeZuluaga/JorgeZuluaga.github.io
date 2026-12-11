@@ -84,6 +84,121 @@
     return result;
   }
 
+  function formatBytes(n) {
+    const num = Number(n) || 0;
+    if (num < 1024) return `${num} B`;
+    if (num < 1024 * 1024) return `${(num / 1024).toFixed(1)} KB`;
+    return `${(num / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function bbStatus(msg, isErr) {
+    const el = $("bb-status");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = isErr ? "bl-err" : "bl-muted";
+  }
+
+  async function refreshBookbuddyStatus() {
+    try {
+      const res = await fetch(API + "/bookbuddy/status", {
+        headers: { authorization: "Bearer " + (await token()) },
+      });
+      if (res.status === 401) {
+        localStorage.removeItem("bl_token");
+        throw new Error("Token incorrecto: vuelve a intentarlo.");
+      }
+      const json = await res.json();
+      if (!res.ok || json.ok === false) throw new Error(json.error || "Error " + res.status);
+      const meta = json.meta || {};
+      const lines = [];
+      if (meta.csv) {
+        lines.push(`CSV: ${meta.csv.originalName || "bookbuddy.csv"} (${formatBytes(meta.csv.size)}) · ${meta.csv.uploadedAt || ""}`);
+      } else {
+        lines.push("CSV: aún no subido");
+      }
+      if (meta.lastProcess?.at) {
+        lines.push(`Último proceso: ${meta.lastProcess.at}`);
+      }
+      bbStatus(lines.join("\n"));
+      return json;
+    } catch (err) {
+      bbStatus(String(err.message || err), true);
+      return null;
+    }
+  }
+
+  async function uploadBookbuddyFile(kind, file) {
+    const form = new FormData();
+    form.set("kind", kind);
+    form.set("file", file, file.name || (kind === "csv" ? "bookbuddy.csv" : "bookbuddy.htm"));
+    const res = await fetch(API + "/bookbuddy/upload", {
+      method: "POST",
+      headers: { authorization: "Bearer " + (await token()) },
+      body: form,
+    });
+    if (res.status === 401) {
+      localStorage.removeItem("bl_token");
+      throw new Error("Token incorrecto: vuelve a intentarlo.");
+    }
+    const json = await res.json();
+    if (!res.ok || json.ok === false) throw new Error(json.error || "Error " + res.status);
+    return json;
+  }
+
+  async function uploadBookbuddyFiles() {
+    const csvInput = $("bb-csv");
+    const csvFile = csvInput?.files?.[0] || null;
+    if (!csvFile) {
+      bbStatus("Elige el CSV de BookBuddy.", true);
+      return;
+    }
+    try {
+      bbStatus(`Subiendo CSV (${csvFile.name}, ${formatBytes(csvFile.size)})…`);
+      await uploadBookbuddyFile("csv", csvFile);
+      if (csvInput) csvInput.value = "";
+      await refreshBookbuddyStatus();
+      status("CSV de BookBuddy subido.");
+    } catch (err) {
+      bbStatus(String(err.message || err), true);
+      status(String(err.message || err), true);
+    }
+  }
+
+  async function processBookbuddyCatalog() {
+    try {
+      bbStatus("Disparando actualización del catálogo en GitHub Actions…");
+      const res = await fetch(API + "/bookbuddy/process", {
+        method: "POST",
+        headers: {
+          authorization: "Bearer " + (await token()),
+          "content-type": "application/json",
+        },
+        body: "{}",
+      });
+      if (res.status === 401) {
+        localStorage.removeItem("bl_token");
+        throw new Error("Token incorrecto: vuelve a intentarlo.");
+      }
+      const json = await res.json();
+      if (!res.ok || json.ok === false) {
+        const err = json.error || ("Error " + res.status);
+        if (err === "github_dispatch_not_configured") {
+          throw new Error("Falta GITHUB_DISPATCH_TOKEN en el Worker. Mientras, usa: make bookbuddy-from-worker");
+        }
+        if (err === "missing_csv") {
+          throw new Error("Primero sube el CSV de BookBuddy.");
+        }
+        throw new Error(err);
+      }
+      bbStatus("Workflow disparado. En unos minutos verás el commit en GitHub (Actions → BookBuddy import).");
+      status("Actualización BookBuddy en curso.");
+      await refreshBookbuddyStatus();
+    } catch (err) {
+      bbStatus(String(err.message || err), true);
+      status(String(err.message || err), true);
+    }
+  }
+
   function showTotal(d) {
     if (!d?.books) return;
     const n = Object.keys(d.books).length;
@@ -1022,9 +1137,10 @@
   function setTab(tab) {
     stopScan();
     document.querySelectorAll("nav.bl-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-    ["search", "assign", "locs"].forEach((t) => { $("tab-" + t).hidden = t !== tab; });
+    ["search", "assign", "locs", "bookbuddy"].forEach((t) => { $("tab-" + t).hidden = t !== tab; });
     if (tab === "locs") renderLocs();
     if (tab === "assign") enterAssign();
+    if (tab === "bookbuddy") refreshBookbuddyStatus();
   }
 
   async function init() {
@@ -1104,6 +1220,8 @@
     initPickers();
     $("l-sheet-print").onclick = printSheet;
     $("reset-token").onclick = () => { localStorage.removeItem("bl_token"); location.reload(); };
+    $("bb-upload")?.addEventListener("click", () => uploadBookbuddyFiles());
+    $("bb-process")?.addEventListener("click", () => processBookbuddyCatalog());
     $("l-list").addEventListener("click", onOpen);
     $("l-list").addEventListener("keydown", onOpen);
     $("results").addEventListener("pick", (e) => {

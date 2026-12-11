@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css?v=2" />
-  <link rel="stylesheet" href="./assets/booklocation.css?v=202611071252" />
+  <link rel="stylesheet" href="./assets/booklocation.css?v=202612102000" />
   <script src="./assets/template.js" defer></script>
 </head>
 
@@ -45,6 +45,7 @@
           <button class="bl-btn" role="tab" data-tab="search" aria-selected="true">Buscar</button>
           <button class="bl-btn" role="tab" data-tab="assign" aria-selected="false">Asignar</button>
           <button class="bl-btn" role="tab" data-tab="locs" aria-selected="false">Ubicaciones</button>
+          <button class="bl-btn" role="tab" data-tab="bookbuddy" aria-selected="false">BookBuddy</button>
         </nav>
 
         <div id="status" class="bl-muted" role="status" aria-live="polite"></div>
@@ -168,13 +169,27 @@
           <div id="l-sheet" class="bl-sheet" hidden></div>
           <p><button class="bl-btn" id="reset-token" type="button">Salir</button></p>
         </section>
+
+        <section id="tab-bookbuddy" hidden>
+          <p class="bl-muted">Sube el CSV de BookBuddy (el nombre puede ser cualquiera; se guarda como <code>bookbuddy.csv</code>). El HTML con portadas no se sube por web (archivo muy grande, sin R2): usa <code>make library-bookbuddy-covers</code> en local.</p>
+          <div class="bl-card">
+            <label for="bb-csv"><strong>CSV de BookBuddy</strong></label>
+            <input id="bb-csv" type="file" accept=".csv,text/csv" />
+            <div class="bl-row">
+              <button class="bl-btn bl-primary" id="bb-upload" type="button">Subir CSV</button>
+              <button class="bl-btn" id="bb-process" type="button">Actualizar catálogo</button>
+            </div>
+            <p id="bb-status" class="bl-muted" aria-live="polite"></p>
+          </div>
+          <p class="bl-muted">«Actualizar catálogo» dispara el workflow de GitHub Actions que importa a <code>info/library-details.json</code> y hace commit. También: <code>make bookbuddy-from-worker</code>.</p>
+        </section>
         <p id="bl-version" class="bl-muted bl-version"></p>
       </div>
     </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
-  <script src="./assets/booklocation-page.js?v=202611081044" defer></script>
+  <script src="./assets/booklocation-page.js?v=202612102015" defer></script>
 </body>
 
 </html>
