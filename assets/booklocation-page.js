@@ -108,7 +108,9 @@
         throw new Error("Token incorrecto: vuelve a intentarlo.");
       }
       const json = await res.json();
-      if (!res.ok || json.ok === false) throw new Error(json.error || "Error " + res.status);
+      if (!res.ok || json.ok === false) {
+        throw new Error(bookbuddyErrorMessage(json.error, res.status));
+      }
       const meta = json.meta || {};
       const lines = [];
       if (meta.csv) {
@@ -127,10 +129,26 @@
     }
   }
 
+  function bookbuddyErrorMessage(err, status) {
+    const code = String(err || "").trim();
+    if (code === "invalid_json" || code === "not_found" || status === 404) {
+      return "El Worker aún no tiene BookBuddy. Redespliégalo con la cuenta Cloudflare correcta: make booklocation-deploy";
+    }
+    if (code === "html_not_supported") {
+      return "El HTML no se sube por web. Usa make library-bookbuddy-covers en local.";
+    }
+    if (code === "file_too_large") return "El CSV es demasiado grande.";
+    if (code === "github_dispatch_not_configured") {
+      return "Falta GITHUB_DISPATCH_TOKEN en el Worker. Mientras, usa: make bookbuddy-from-worker";
+    }
+    if (code === "missing_csv") return "Primero sube el CSV de BookBuddy.";
+    return code || ("Error " + status);
+  }
+
   async function uploadBookbuddyFile(kind, file) {
     const form = new FormData();
     form.set("kind", kind);
-    form.set("file", file, file.name || (kind === "csv" ? "bookbuddy.csv" : "bookbuddy.htm"));
+    form.set("file", file, file.name || "bookbuddy.csv");
     const res = await fetch(API + "/bookbuddy/upload", {
       method: "POST",
       headers: { authorization: "Bearer " + (await token()) },
@@ -140,8 +158,15 @@
       localStorage.removeItem("bl_token");
       throw new Error("Token incorrecto: vuelve a intentarlo.");
     }
-    const json = await res.json();
-    if (!res.ok || json.ok === false) throw new Error(json.error || "Error " + res.status);
+    let json = {};
+    try {
+      json = await res.json();
+    } catch {
+      throw new Error(bookbuddyErrorMessage("invalid_json", res.status));
+    }
+    if (!res.ok || json.ok === false) {
+      throw new Error(bookbuddyErrorMessage(json.error, res.status));
+    }
     return json;
   }
 
@@ -181,14 +206,7 @@
       }
       const json = await res.json();
       if (!res.ok || json.ok === false) {
-        const err = json.error || ("Error " + res.status);
-        if (err === "github_dispatch_not_configured") {
-          throw new Error("Falta GITHUB_DISPATCH_TOKEN en el Worker. Mientras, usa: make bookbuddy-from-worker");
-        }
-        if (err === "missing_csv") {
-          throw new Error("Primero sube el CSV de BookBuddy.");
-        }
-        throw new Error(err);
+        throw new Error(bookbuddyErrorMessage(json.error, res.status));
       }
       bbStatus("Workflow disparado. En unos minutos verás el commit en GitHub (Actions → BookBuddy import).");
       status("Actualización BookBuddy en curso.");

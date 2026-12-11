@@ -1,7 +1,6 @@
 name = "booklocation-worker"
 main = "booklocation-worker.js"
 compatibility_date = "2026-04-22"
-account_id = "a895e77ce7e3bfd4e5255101f84be30b"
 
 # Crear el namespace y pegar el id aquí:
 #   npx wrangler kv namespace create BOOK_LOCATIONS
