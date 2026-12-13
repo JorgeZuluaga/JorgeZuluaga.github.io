@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T04:03:57.201841+00:00",
+  "generatedAt": "2026-12-13T02:41:51.572781+00:00",
   "source": "https://visitor-log-worker.jorgezuluaga.workers.dev",
-  "totalEvents": 8865,
-  "uniqueIps": 4137,
+  "totalEvents": 8879,
+  "uniqueIps": 4145,
   "countries": 39,
-  "lastEventTimestamp": "2026-12-12T03:29:13.895Z",
+  "lastEventTimestamp": "2026-12-12T20:55:02.009Z",
   "notes": "Snapshot histórico desde backup local versionado en el repo."
 }
