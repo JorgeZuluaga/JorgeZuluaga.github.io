@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-19T15:48:55.088528+00:00",
-  "lastAttemptAt": "2026-12-19T15:45:49Z",
+  "updatedAt": "2026-12-20T16:04:13.072707+00:00",
+  "lastAttemptAt": "2026-12-20T16:01:43Z",
   "lastAttemptSource": "github-actions",
-  "lastDailyGoodreadsSuccessAt": "2026-12-19T15:45:49Z",
+  "lastDailyGoodreadsSuccessAt": "2026-12-20T16:01:43Z",
   "lastPeriodicSyncSuccessAt": "2026-09-18T20:20:26Z",
   "lastGitCommitAt": "2026-09-18T15:18:01Z",
   "lastGitCommitSha": "5c4abdc",
