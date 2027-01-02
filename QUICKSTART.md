@@ -102,9 +102,27 @@ Con `--inqueue` (o `INQUEUE=1` en make) añade el ID a `queuedReviewIds` en `inf
 
 ---
 
-## Automatización diaria (A + C + estadísticas + correo a suscriptores)
+## Índice plano de reseñas para Gemini
 
-El script `bin/run_daily_goodreads_sync.sh` encadena likes + últimas reseñas + `library-stats` + `library-drzrating-update`. Equivale a:
+Para corregir reseñas en Gemini, usa este archivo público (texto plano: título, autor y URL de cada reseña):
+
+https://jorgezuluaga.github.io/reviews/todas.txt
+
+Pégale esa URL a Gemini; no hace falta subir el archivo. El mismo listado en Markdown queda en `reviews/todas.md`.
+
+Para regenerarlo a mano:
+
+```bash
+make reviews-todas
+```
+
+El sync diario lo vuelve a generar y lo publica con el resto de `reviews/`.
+
+---
+
+## Automatización diaria (A + C + estadísticas + índice de reseñas + correo a suscriptores)
+
+El script `bin/run_daily_goodreads_sync.sh` encadena likes + últimas reseñas + `library-stats` + `library-drzrating-update` + `reviews-todas`. Equivale a:
 
 ```bash
 make library-daily-goodreads

@@ -42,6 +42,7 @@ REVIEW_RETRY_FAILED_DAYS ?= 180
 FORCE ?= 0
 SITE_BASE_URL ?= https://jorgezuluaga.github.io
 REVIEWS_TODAS_MD ?= reviews/todas.md
+REVIEWS_TODAS_TXT ?= reviews/todas.txt
 REVIEW_NOTIFY_WORKER ?= https://review-notify-worker.jorgezuluaga.workers.dev
 BATCH_SIZE ?= 50
 GEMINI_CLASSIFICATION_FILES ?= update/books-to-classify/gemini-code-*.json
@@ -53,7 +54,8 @@ help:
 	@echo "  make library-goodreads-likes      - Solo likes (RSS merge + scrape; sin mirror HTML)"
 	@echo "  make library-goodreads-books-only - Solo libros nuevos desde RSS (sin likes; preserva titles)"
 	@echo "  make library-goodreads-reviews-latest - Últimas ~10 reseñas en reviews/"
-	@echo "  make library-daily-goodreads      - Script diario: likes + reseñas + ISBN + Buscalibre + stats + correo"
+	@echo "  make library-daily-goodreads      - Script diario: likes + reseñas + ISBN + Buscalibre + stats + índice Gemini + correo"
+	@echo "  make reviews-todas                - Índice de reseñas → reviews/todas.txt (público para Gemini)"
 	@echo "  make status                       - Últimas corridas del sync automático (launchd)"
 	@echo "  make review-notify-send           - Notificar reseñas nuevas (tras Buscalibre)"
 	@echo "  make review-notify-deploy         - Desplegar worker de suscripción a reseñas"
@@ -299,12 +301,13 @@ notebooklm-reviews-export:
 		--output-dir "update/reviews" \
 		--chunk-size "$${CHUNK_SIZE:-5}"
 
-# Índice de enlaces a reseñas (NotebookLM / Gemini) → reviews/todas.md
+# Índice de enlaces a reseñas (NotebookLM / Gemini) → reviews/todas.txt + todas.md
 reviews-todas:
-	@echo ">>> reviews-todas → $(REVIEWS_TODAS_MD)"
+	@echo ">>> reviews-todas → $(REVIEWS_TODAS_TXT)"
 	@python3 bin/export_reviews_todas_md.py \
 		--library-json "$(LIBRARY_JSON)" \
 		--output "$(REVIEWS_TODAS_MD)" \
+		--plain-output "$(REVIEWS_TODAS_TXT)" \
 		--site-base-url "$(SITE_BASE_URL)"
 
 antilibrary-covers-fetch:
